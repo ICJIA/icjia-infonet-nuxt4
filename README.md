@@ -137,7 +137,7 @@ InfoNet is a **static site**: no server-side code runs at request time except on
 
 - **B1 — Sanitizer:** markdown-it → `xss` whitelist → post-processing. All 23 payloads neutralized; `pnpm test:security` runs in every build.
 - **B2 — Strapi permissions:** `forms` (contact submissions, PII), `users`, `upload` and admin APIs return 403 to the public over both REST and GraphQL; only published content is readable.
-- **B3 — Headers:** CSP with per-script hashes, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `object-src 'none'` (added), HSTS 2 years + preload, `nosniff`, strict referrer policy, Permissions-Policy (now also denies payment, USB and Topics).
+- **B3 — Headers:** CSP with per-script hashes, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `object-src 'none'` (added), HSTS 2 years + preload, `nosniff`, strict referrer policy, Permissions-Policy (now also denies payment and USB).
 - **B4 — JSON-LD:** serialized with `<` → `\u003c`, so CMS text cannot close the `<script>` block.
 - **B5 — Client scripts:** every `location`-derived value reaches a safe sink: allow-listed (`?theme`), `.value` / `x-model` (`?q`, `?subject`, length-capped), or `getElementById` (`#hash`). The YouTube facade re-validates the video id before building the iframe with DOM APIs.
 - **B6 — Build pipeline:** CMS image URLs are restricted to `/uploads/*.{jpg,png,gif,webp}` on the Strapi origin (no SSRF); cache/output filenames are sha256 hashes; publist links must be absolute http(s) URLs.
