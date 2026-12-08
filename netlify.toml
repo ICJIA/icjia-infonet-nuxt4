@@ -1,6 +1,6 @@
 # netlify.toml
 #
-# Post-cutover (v3.0.0): production builds the Astro 6 / Alpine 3 / Tailwind 4
+# Post-cutover (v3.0.0): production builds the Astro 7 / Alpine 3 / Tailwind 4
 # site from the repo root. The legacy Nuxt 4 source has been removed.
 
 [build]
@@ -9,7 +9,7 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22.22.2"
+  NODE_VERSION = "24.22.3"
   PNPM_VERSION = "10.33.0"
 
 # --- Rewrites ---
