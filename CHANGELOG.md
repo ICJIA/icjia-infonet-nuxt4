@@ -2,6 +2,37 @@
 
 All notable changes to the ICJIA InfoNet website are documented in this file.
 
+## [3.5.0] - 2026-12-08 — Dependency security update: Astro 7, sharp 0.35
+
+Clears all 30 open Dependabot alerts (`pnpm audit`: no known vulnerabilities)
+and supersedes Dependabot PRs #22 (astro 7.2.8) and #23 (sharp 0.35.4), both of
+which predate the versions that carry the fixes.
+
+- **astro 6.3.8 → 7.4.14** (Vite 7 → 8): fixes the Astro XSS and image-endpoint
+  advisories plus the transitive vite/launch-editor, devalue, smol-toml,
+  source-map-js, fast-uri and js-yaml advisories.
+- **sharp 0.34.5 → 0.35.6** (librsvg CVE), **zod 4.4.3 → 4.6.7**,
+  **markdown-it 14.2.0 → 14.3.3** (three quadratic-time DoS fixes; stays on 14.x).
+- Minor/patch bumps: alpinejs + @alpinejs/focus 3.17.6, tailwindcss +
+  @tailwindcss/vite 4.3.5, @astrojs/sitemap 3.7.7, astro-seo 1.2.0, xss 1.0.17,
+  fontsource 5.3.1, pagefind 1.6.0, tsx 4.23.15, @astrojs/check 0.9.12.
+  TypeScript stays on 6.x.
+
+### Astro 7 migration
+
+- Removed the dead `markdown.rehypePlugins` (rehype-external-links) config and
+  the package. Astro 7's default Markdown processor no longer runs unified
+  plugins, and the site has no Astro-processed `.md` files: all CMS content
+  goes through `src/lib/markdown.ts`, which already sets `target="_blank"` /
+  `rel="noopener noreferrer"` on external links.
+- `TabsScreenshotsAccessible.astro`: wrapped the two sibling roots of the
+  ternary's else branch in a fragment; Astro 7's `astro check` parser rejects
+  bare siblings there. Rendered output is unchanged.
+
+Verified: `astro check` 0 errors, full `pnpm build` (45 pages, Strapi smoke
+test 18/18), and axe AA 0 violations on /, /screenshots/, /resources/,
+/data-and-publications/ and /news/.
+
 ## [3.4.2] - 2026-07-05 — Full-site a11y audit: last two automated findings fixed
 
 A comprehensive automated accessibility audit of every page in the build —
