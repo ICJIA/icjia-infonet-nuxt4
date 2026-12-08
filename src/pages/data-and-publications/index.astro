@@ -61,7 +61,7 @@ function getPublicationType(type: string | null | undefined): string {
 
 function getArticleHref(article: typeof articles[0]): string {
   if (article.source === 'hub') {
-    return `https://icjia.illinois.gov/researchhub/articles/${article.slug}`;
+    return `https://icjia.illinois.gov/researchhub/articles/${encodeURIComponent(article.slug)}`;
   }
   return article.fileURL ?? '#';
 }

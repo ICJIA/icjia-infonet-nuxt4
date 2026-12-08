@@ -1,0 +1,20 @@
+# Dependabot: security updates are on in the repo settings and open
+# immediately when an advisory lands. This file adds monthly *version*
+# updates, grouped so routine minor/patch bumps arrive as ONE pull request
+# instead of a pile of stale ones (in 2026 two single-package PRs sat open for
+# three months while 30 alerts accumulated behind them).
+#
+# Every Dependabot PR gets a Netlify Deploy Preview; merging to main is a
+# production deploy, so review the preview first.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "chore(deps)"

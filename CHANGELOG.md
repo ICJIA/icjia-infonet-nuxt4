@@ -2,7 +2,38 @@
 
 All notable changes to the ICJIA InfoNet website are documented in this file.
 
-## [3.5.0] - 2026-12-08 — Dependency security update: Astro 7, sharp 0.35
+## [3.5.0] - 2026-12-08 — Security: dependency update (Astro 7) + red/blue audit
+
+The full audit (threat model, findings F1–F10, accepted risks, verified
+controls, maintenance runbook) is in the README's **Security audit** section.
+
+### Red/blue audit fixes
+
+- **CSP hash drift (High).** Astro 7 changed 4 of 7 inline-script hashes; the
+  old CSP blocked theme init, DAP filters, FAQ deep links and news reading
+  progress (confirmed on the Deploy Preview). Hashes regenerated, and a new
+  `pnpm csp:check` step fails `pnpm build` whenever an inline-script hash is
+  missing from `netlify.toml`.
+- **Netlify Node version.** Astro 7 needs Node >= 22.23.4; `netlify.toml`
+  pinned 22.22.2. Now Node 24.22.3 in `netlify.toml` and a new `.nvmrc`.
+- **Sanitizer.** Non-YouTube `<iframe>`s are stripped at build time (the xss
+  whitelist let any http(s) frame through; only CSP frame-src stopped it).
+  External-link detection uses an exact hostname match (lookalike domains were
+  treated as internal).
+- **Build pipeline.** `fetch-dap-splash.mjs` refuses Research Hub ids that are
+  not `[A-Za-z0-9_-]` (path traversal into `public/`/`dist/`); Research Hub
+  slugs are URL-encoded in DAP card links.
+- **Headers.** CSP adds `object-src 'none'`; Permissions-Policy also denies
+  payment, USB and Topics.
+- **Repo.** `.gitignore` covers every `.env.*` (except `.env.sample`);
+  `.github/dependabot.yml` adds grouped monthly version updates.
+- **New permanent test.** `pnpm test:security` (`scripts/test-sanitizer.ts`)
+  runs 23 attack payloads through `renderMarkdown()`; it runs at the start of
+  every `pnpm build`.
+- README: og:image moved above the title; badges updated (Astro 7,
+  Pagefind 1.6, Node 24).
+
+### Dependency update
 
 Clears all 30 open Dependabot alerts (`pnpm audit`: no known vulnerabilities)
 and supersedes Dependabot PRs #22 (astro 7.2.8) and #23 (sharp 0.35.4), both of
