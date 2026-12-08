@@ -2,7 +2,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import rehypeExternalLinks from 'rehype-external-links';
 import { strapiFetch } from './src/lib/strapi';
 import { QUERY_PAGE_LIST, QUERY_POST_LIST } from './src/lib/queries';
 
@@ -84,9 +83,4 @@ export default defineConfig({
       },
     }),
   ],
-  markdown: {
-    rehypePlugins: [
-      [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }],
-    ],
-  },
 });

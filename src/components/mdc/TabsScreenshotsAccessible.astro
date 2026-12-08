@@ -133,6 +133,7 @@ const renderedBodies = tabs.map((tab) => renderMarkdown(tab.attributes.body));
 {tabs.length === 0 ? (
   <p class="ts-no-tabs">No screenshots available for section "{sectionID}".</p>
 ) : (
+  <>
   <div
     class="ts-wrapper"
     x-data={`a11yTabs(${tabs.length})`}
@@ -264,6 +265,7 @@ const renderedBodies = tabs.map((tab) => renderMarkdown(tab.attributes.body));
       <div id={`${uid}-modal-caption`} class="ts-modal__caption" x-text="caption"></div>
     </div>
   </div>
+  </>
 )}
 
 <style>

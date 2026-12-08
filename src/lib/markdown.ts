@@ -291,15 +291,9 @@ export function splitMdcPlaceholders(html: string): MdcSegment[] {
 // ---------------------------------------------------------------------------
 
 const IMG_RX = /<img\b((?:[^>"]|"[^"]*")*?)\s*\/?\s*>/gi;
-const EXT_LINK_RX = new RegExp(
-  `<a\\b([^>]*?)href="(https?://(?!${escapeRegex(new URL(siteConfig.siteOrigin).hostname)})[^"]+)"([^>]*)>`,
-  'gi',
-);
+const EXT_LINK_RX = /<a\b([^>]*?)href="(https?:\/\/[^"]+)"([^>]*)>/gi;
+const SITE_HOSTNAME = new URL(siteConfig.siteOrigin).hostname;
 const HEADING_RX = /<h([1-6])(\s[^>]*)?>([\s\S]*?)<\/h\1>/gi;
-
-function escapeRegex(s: string): string {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
 
 // Slugify heading text → safe anchor id.
 function slugify(text: string): string {
@@ -369,11 +363,28 @@ function rewriteYouTubeIframes(html: string): string {
         `</div>`,
       ].join('');
     },
+  ).replace(
+    // Any <iframe> still left is not a YouTube embed. The xss whitelist allows
+    // <iframe src> to any http(s) origin, and only the CSP frame-src kept a
+    // CMS-authored third-party frame from loading. Drop them at build time so
+    // the HTML never ships one (defense in depth; CMS content has none).
+    /<iframe\b[^>]*>(?:[\s\S]*?<\/iframe>)?/gi,
+    '',
   );
 }
 
 function rewriteExternalLinks(html: string): string {
-  return html.replace(EXT_LINK_RX, (_full, pre: string, href: string, post: string) => {
+  return html.replace(EXT_LINK_RX, (full, pre: string, href: string, post: string) => {
+    // Exact hostname comparison. The old regex used a prefix lookahead, so a
+    // lookalike host (infonet.icjia.illinois.gov.example.com) counted as
+    // internal and skipped the external-link treatment.
+    let hostname: string;
+    try {
+      hostname = new URL(href.replace(/&amp;/g, '&')).hostname;
+    } catch {
+      return full;
+    }
+    if (hostname === SITE_HOSTNAME) return full;
     const hasTarget = /\btarget\s*=/i.test(pre + post);
     const hasRel    = /\brel\s*=/i.test(pre + post);
     let extra = '';

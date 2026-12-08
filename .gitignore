@@ -21,9 +21,11 @@ yarn-error.log*
 pnpm-debug.log*
 
 
-# environment variables
+# environment variables (any .env variant; the committed sample is the
+# only exception and must never hold a real value)
 .env
-.env.production
+.env.*
+!.env.sample
 
 # macOS-specific files
 .DS_Store

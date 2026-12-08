@@ -92,6 +92,12 @@ for (const article of articles) {
     skipped++; continue;
   }
   const id = String(article._id);
+  // The id becomes a filename under public/ and dist/. It comes from the
+  // Research Hub API, so refuse anything that could escape the directory.
+  if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) {
+    console.warn(`DAP splash: skipping article with unsafe id ${JSON.stringify(id)}`);
+    skipped++; continue;
+  }
 
   // Decode data URL → Buffer
   const [, ext, b64] = hit.splash.match(/^data:image\/(\w+);base64,(.+)$/) ?? [];
