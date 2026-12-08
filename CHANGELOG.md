@@ -24,7 +24,9 @@ controls, maintenance runbook) is in the README's **Security audit** section.
   not `[A-Za-z0-9_-]` (path traversal into `public/`/`dist/`); Research Hub
   slugs are URL-encoded in DAP card links.
 - **Headers.** CSP adds `object-src 'none'`; Permissions-Policy also denies
-  payment, USB and Topics.
+  payment and USB. (`browsing-topics` was briefly added too and removed the
+  same day: Chrome dropped the Topics API, so it logged "Unrecognized
+  feature: 'browsing-topics'" on every page.)
 - **Repo.** `.gitignore` covers every `.env.*` (except `.env.sample`);
   `.github/dependabot.yml` adds grouped monthly version updates.
 - **New permanent test.** `pnpm test:security` (`scripts/test-sanitizer.ts`)
