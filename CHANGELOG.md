@@ -2,6 +2,15 @@
 
 All notable changes to the ICJIA InfoNet website are documented in this file.
 
+## [3.5.1] - 2026-12-23 — Accessibility check on pull requests
+
+No change to what the site serves.
+
+- Every pull request's Netlify preview is compared with the live site by two
+  accessibility rule engines (Alfa and axe-core). Only the failures that are
+  new are reported, in one comment. It warns and never blocks a merge
+  (`.github/workflows/accessibility.yml`).
+
 ## [3.5.0] - 2026-12-08 — Security: dependency update (Astro 7) + red/blue audit
 
 The full audit (threat model, findings F1–F10, accepted risks, verified
