@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: cschweda/a11yblick/ci@5379c7c73e38d56bded08d34acc943242a1c1950 # v1.0.12
+      - uses: cschweda/a11yblick/ci@dcef33b15c47629bd2cb6954b8190c9c837f3e95 # 1.0.13, before its release
         with:
           live: https://infonet.icjia.illinois.gov
           max: "60" # every page: the site has about 40
