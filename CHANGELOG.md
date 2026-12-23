@@ -2,6 +2,13 @@
 
 All notable changes to the ICJIA InfoNet website are documented in this file.
 
+## [3.5.2] - 2026-12-23 — A clear focus outline on the Contact form
+
+- The six fields of the Contact form get the 2 px outline the site's links and
+  buttons have when they take keyboard focus, in both themes. Until now only a
+  thin underline and a slightly darker fill showed which field was active
+  (WCAG 2.4.7).
+
 ## [3.5.1] - 2026-12-23 — Accessibility check on pull requests
 
 No change to what the site serves.

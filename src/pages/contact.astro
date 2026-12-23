@@ -265,7 +265,12 @@ import { gitLastModifiedISO } from '~/lib/gitDates';
     box-sizing: border-box;
   }
 
+  /* The same ring as the site's links and buttons: an underline and a
+     slightly darker fill alone were easy to miss. 5.7:1 on the page in the
+     light theme, 7.3:1 in the dark. */
   .field-input:focus {
+    outline: 2px solid var(--color-input-focus);
+    outline-offset: 2px;
     border-bottom: 2px solid var(--color-input-focus);
     background: var(--color-surface-press);
   }
