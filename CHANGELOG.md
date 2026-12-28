@@ -2,6 +2,12 @@
 
 All notable changes to the ICJIA InfoNet website are documented in this file.
 
+## [3.5.4] - 2026-12-28 — The title on the home page fits a narrow window
+
+- In a 320-pixel window (a small phone, or 400% zoom), the word INFONET ran past
+  the right edge. It is now smaller there, and unchanged from 417 pixels up
+  (WCAG 1.4.10).
+
 ## [3.5.3] - 2026-12-28 — Long addresses wrap on the User Agencies page
 
 - In a 320-pixel window (a small phone, or 400% zoom), long web and e-mail
