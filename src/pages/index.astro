@@ -154,7 +154,9 @@ const homeJsonLd = [
   .infonet-title {
     font-family: 'Raleway', 'Arial Black', sans-serif;
     font-weight: 900;
-    font-size: 75px;            /* legacy renders at 75px */
+    /* legacy renders at 75px; smaller below 417px, so that the word fits a
+       320px window (WCAG 1.4.10) */
+    font-size: min(75px, 18vw);
     line-height: 1.5;            /* legacy 112.5px / 75px = 1.5 */
     color: var(--color-brand-home-title); /* legacy #0b3a62 (slightly different blue) */
     margin: 8px 0 0;
