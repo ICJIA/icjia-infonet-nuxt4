@@ -104,6 +104,11 @@ const breadcrumbLabel = (attr.slug ?? '')
      with column-span: all on h2 keeps each section heading full-width
      across both columns and lets agency entries flow underneath. Switches
      to 2-col at ≥960 px to match legacy Vuetify md breakpoint. */
+  /* Long web and e-mail addresses go on to the next line in a narrow window
+     (WCAG 1.4.10); they made the page wider than a phone. */
+  .page-detail--agencies .markdown-body {
+    overflow-wrap: anywhere;
+  }
   @media (min-width: 960px) {
     .page-detail--agencies .markdown-body {
       column-count: 2;

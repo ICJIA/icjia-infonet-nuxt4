@@ -2,6 +2,12 @@
 
 All notable changes to the ICJIA InfoNet website are documented in this file.
 
+## [3.5.3] - 2026-12-28 — Long addresses wrap on the User Agencies page
+
+- In a 320-pixel window (a small phone, or 400% zoom), long web and e-mail
+  addresses made the page 431 pixels wide. They now go on to the next line
+  (WCAG 1.4.10).
+
 ## [3.5.2] - 2026-12-23 — A clear focus outline on the Contact form
 
 - The six fields of the Contact form get the 2 px outline the site's links and
