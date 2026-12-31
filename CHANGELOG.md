@@ -2,6 +2,12 @@
 
 All notable changes to the ICJIA InfoNet website are documented in this file.
 
+## [3.5.5] - 2026-12-31 — Each page has its own description
+
+- Contact, Data and Publications, FAQs, Meetings, News, Search and Translate had
+  the home page's description in search results and shared links. Each now says
+  what is on that page. Nothing on the pages themselves changes.
+
 ## [3.5.4] - 2026-12-28 — The title on the home page fits a narrow window
 
 - In a 320-pixel window (a small phone, or 400% zoom), the word INFONET ran past
