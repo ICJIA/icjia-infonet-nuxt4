@@ -36,7 +36,7 @@
     "@alpinejs/focus": "^3.17.6",
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource/lato": "^5.3.1",
-    "@fontsource/raleway": "^5.3.1",
+    "@fontsource/raleway": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "alpinejs": "^3.17.6",
     "astro": "^7.4.14",

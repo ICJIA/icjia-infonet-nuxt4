@@ -18,8 +18,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/raleway':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.1
+        version: 6.0.1
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
@@ -491,8 +491,8 @@ packages:
   '@fontsource/lato@5.3.1':
     resolution: {integrity: sha512-3fCexcl0jgsXaKforqhq4OW8R+Fumi0hJMwQGFfbr6yOBWpKhv8HF5DeLnNMB2LKGbTnh8Mv2jvXIXSsEeZHGg==}
 
-  '@fontsource/raleway@5.3.1':
-    resolution: {integrity: sha512-DD+vark8UwlwxrG0J5Ish9v+6JqCfE8WxqM1iVIWrsnV72Bes7TTDc4v/kavZU+KL4xEJnNmA4rVpfCisWSYbw==}
+  '@fontsource/raleway@6.0.1':
+    resolution: {integrity: sha512-MBWY7irkQSYoeTfQUMRkbOE5f9Z20w/99kIYJPrZNJ/1k5V7o1UUCxMHGyiGQ5LusNlXudzfnYu3IrTVM51O6g==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2544,7 +2544,7 @@ snapshots:
 
   '@fontsource/lato@5.3.1': {}
 
-  '@fontsource/raleway@5.3.1': {}
+  '@fontsource/raleway@6.0.1': {}
 
   '@img/colour@1.1.0': {}
 
