@@ -2,6 +2,11 @@
 
 All notable changes to the ICJIA InfoNet website are documented in this file.
 
+## [3.5.6] - 2027-01-01 — The Research Hub and the agency are asked on the new server
+
+- The Research Hub and the agency moved from Strapi 3 to Strapi 5. The build asks the new way, at the new
+  server's own address, and gets the same items as before.
+
 ## [3.5.5] - 2026-12-31 — Each page has its own description
 
 - Contact, Data and Publications, FAQs, Meetings, News, Search and Translate had
