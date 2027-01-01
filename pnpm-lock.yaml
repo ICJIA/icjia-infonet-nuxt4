@@ -15,8 +15,8 @@ importers:
         specifier: ^3.7.7
         version: 3.7.7
       '@fontsource/lato':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/raleway':
         specifier: ^5.3.1
         version: 5.3.1
@@ -488,8 +488,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/lato@5.3.1':
-    resolution: {integrity: sha512-3fCexcl0jgsXaKforqhq4OW8R+Fumi0hJMwQGFfbr6yOBWpKhv8HF5DeLnNMB2LKGbTnh8Mv2jvXIXSsEeZHGg==}
+  '@fontsource/lato@6.0.1':
+    resolution: {integrity: sha512-fGQdJxvqv0mr+p/qPkOH2NymW3qmUyYygzdGlM4MZzvLJlE/bfpthKGgh0dzdZJ6ZOb5wfRbYaZxAE+SvwEImA==}
 
   '@fontsource/raleway@5.3.1':
     resolution: {integrity: sha512-DD+vark8UwlwxrG0J5Ish9v+6JqCfE8WxqM1iVIWrsnV72Bes7TTDc4v/kavZU+KL4xEJnNmA4rVpfCisWSYbw==}
@@ -2542,7 +2542,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/lato@5.3.1': {}
+  '@fontsource/lato@6.0.1': {}
 
   '@fontsource/raleway@5.3.1': {}
 
