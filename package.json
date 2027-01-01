@@ -34,12 +34,12 @@
   },
   "dependencies": {
     "@alpinejs/focus": "^3.17.6",
-    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource/lato": "^5.3.1",
     "@fontsource/raleway": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "alpinejs": "^3.17.6",
-    "astro": "^7.4.14",
+    "astro": "^7.5.5",
     "astro-seo": "^1.2.0",
     "markdown-it": "^14.3.3",
     "sharp": "^0.35.6",
@@ -53,7 +53,7 @@
     "@types/markdown-it": "^14.2.0",
     "netlify-plugin-cache": "^1.0.3",
     "pagefind": "^1.6.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.18",
     "typescript": "^6.0.3"
   }
 }
