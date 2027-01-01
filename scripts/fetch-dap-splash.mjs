@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/fetch-dap-splash.mjs
 //
-// Fetches `splash` base64 data URLs from researchhub.icjia-api.cloud for every
+// Fetches `splash` base64 data URLs from researchhub5.icjia-api.cloud for every
 // `source: "hub"` entry in src/data/dataAndPublications.json, resamples each
 // image into responsive WebP thumbnails via Sharp, and writes:
 //
@@ -28,7 +28,7 @@ const DAP_JSON_PATH      = join(root, 'src/data/dataAndPublications.json');
 const MANIFEST_PATH      = join(root, 'src/data/dap-splash-manifest.json');
 const OUT_DIR_PUBLIC     = join(root, 'public/_cms-img/dap');
 const OUT_DIR_DIST       = join(root, 'dist/_cms-img/dap');
-const GRAPHQL_ENDPOINT   = 'https://researchhub.icjia-api.cloud/graphql';
+const GRAPHQL_ENDPOINT   = 'https://researchhub5.icjia-api.cloud/graphql';
 // 512 sits between the card's ~500px rendered width (sizes: "(min-width:
 // 960px) 500px") and the 800w retina variant — without it, 1x desktop
 // browsers pulled the 800w files (~430 KiB of over-delivery across the
@@ -47,9 +47,9 @@ const fetchedAt = new Date().toISOString();
 // deleted the images and still deployed HTML referencing them. Failing loudly
 // keeps the previous (working) deploy live instead.
 //
-// researchhub's Strapi-v3 GraphQL paginates poorly; fetch all 261 and filter
+// fetch every published article and filter
 // by slug locally (legacy createHubImages.mjs did the same).
-const query = `query { articles(limit: 999, sort: "date:desc", where: { status: "published" }) { _id slug splash } }`;
+const query = `query { articles(pagination: { limit: 999 }, sort: "date:desc", filters: { itemStatus: { eq: "published" } }) { _id: documentId slug splash } }`;
 const res = await fetch(GRAPHQL_ENDPOINT, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },

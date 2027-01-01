@@ -6,12 +6,12 @@
 // used (creators/createHubArticles.mjs, createPublistPublications.mjs and
 // mergeHubAndPublistPublications.mjs; `git show e1ede55:creators/<file>`):
 //
-//   1. Research Hub articles (researchhub.icjia-api.cloud): published and
+//   1. Research Hub articles (researchhub5.icjia-api.cloud): published and
 //      tagged with ANY tag in src/data/dap-tags.json, or one of its spelling
-//      aliases (e.g. "victim service" for "victim services"). Strapi v3 ORs the
-//      `tags_contains` array, each entry a case-insensitive substring match
-//      (verified against the live API, 2026-10-07).
-//   2. Publist publications (agency.icjia-api.cloud): tagged "infonet", minus
+//      aliases (e.g. "victim service" for "victim services"). Each tag is
+//      a case-insensitive substring match, any one is enough (the same articles
+//      as the old Strapi v3 server gave, compared 2027-01-01).
+//   2. Publist publications (agency5.icjia-api.cloud): tagged "infonet", minus
 //      any with an articleURL — those are Research Hub articles already, so
 //      they'd render twice.
 //
@@ -34,8 +34,8 @@ const root = join(__dirname, '..');
 
 const DAP_JSON_PATH    = join(root, 'src/data/dataAndPublications.json');
 const DAP_TAGS_PATH    = join(root, 'src/data/dap-tags.json');
-const HUB_ENDPOINT     = 'https://researchhub.icjia-api.cloud/graphql';
-const PUBLIST_ENDPOINT = 'https://agency.icjia-api.cloud/graphql';
+const HUB_ENDPOINT     = 'https://researchhub5.icjia-api.cloud/graphql';
+const PUBLIST_ENDPOINT = 'https://agency5.icjia-api.cloud/graphql';
 const LIMIT            = 999;
 
 function fail(message) {
@@ -74,17 +74,21 @@ const tagAliases = new Map(
 );
 const queryTags = [...dapTags.map((t) => t.tag), ...tagAliases.keys()];
 
+// Strapi 5: one condition a tag, any of which is enough.
+const anyTag = (tags) =>
+  `or: [${tags.map((t) => `{ tags: { containsi: ${JSON.stringify(t)} } }`).join(', ')}]`;
+
 const hub = await fetchList(HUB_ENDPOINT, 'articles', `query {
-  articles(limit: ${LIMIT}, sort: "date:desc", where: { status: "published", tags_contains: ${JSON.stringify(queryTags)} }) {
-    _id title date tags abstract slug
+  articles(pagination: { limit: ${LIMIT} }, sort: "date:desc", filters: { itemStatus: { eq: "published" }, ${anyTag(queryTags)} }) {
+    _id: documentId title date tags abstract slug
   }
 }`);
 // Zero matches is an outage or a broken query, never a real state of the Hub.
 if (hub.length === 0) fail(`${HUB_ENDPOINT} matched no articles`);
 
 const publist = await fetchList(PUBLIST_ENDPOINT, 'publications', `query {
-  publications(limit: ${LIMIT}, sort: "publicationDate:desc", where: { tags_contains: ["infonet"] }) {
-    _id: id title pubType date: publicationDate tags abstract: summary slug fileURL articleURL
+  publications(pagination: { limit: ${LIMIT} }, sort: "publicationDate:desc", filters: { ${anyTag(['infonet'])} }) {
+    _id: legacyId title pubType date: publicationDate tags abstract: summary slug fileURL articleURL
   }
 }`);
 
